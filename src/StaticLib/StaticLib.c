@@ -74,7 +74,6 @@ bool push_array(STACK* s, int* addr, int num){
 	// A(空き数) = end(末尾の次) - stack_pointer(現在積まれているトップの次)
 	ptrdiff_t free_count = s->end - s->stack_pointer; 
 	    //「ptrdiff_t」ポインタ差を表せる符号付き整数型(環境依存)。2つのポインタの差を測る。
-		// {ptrdiff_t A(宣言扱い) = a - b }でbからaまでの間隔を計算できる。
 		// (ex.)int a[10], *p = &a[7], *q = &a[2]; ptrdiff_t diff = p - q;{ diff = 5 }
 	if (free_count < num) return false; //空きが足らなければ失敗
 
