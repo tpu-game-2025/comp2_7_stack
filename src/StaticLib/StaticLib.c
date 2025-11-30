@@ -18,7 +18,7 @@ void initialize(STACK* s, size_t mem_size) {
 	size_t capacity = mem_size / sizeof(int);
 	if (capacity == 0) return;
 
-	// capacity * sizeof(int)でメモリを確保する。mem_size(int)では不安定だったので変更。
+	// capacity * sizeof(int)でメモリを確保する。
 	s->stack_memory = (int*)malloc(capacity * sizeof(int));
 	if (!s->stack_memory) return;      //NULLなら終了
 
@@ -64,7 +64,7 @@ bool push(STACK* s, int val){
 // addrから始まるnum個の整数をスタックに積む。実行の成否を返す
 bool push_array(STACK* s, int* addr, int num){
 	// ToDo: addrからはじまるnum個の整数をスタックに保存しよう
-	// NULLなら失敗
+	// なければ失敗
 	if (!s) return false;
 	if (!addr) return false;
 	if (num <= 0) return false;
